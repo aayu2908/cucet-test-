@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUCET / CUET Commerce Practice & Mock Exam</title>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #EFEAE0;
+  --paper-card: #FFFFFF;
+  --ink: #1F2A3C;
+  --navy: #2C3E63;
+  --navy-light: rgba(44, 62, 99, 0.08);
+  --maroon: #7A2E2E;
+  --gold: #A8760F;
+  --green: #2F6B47;
+  --green-light: rgba(47, 107, 71, 0.1);
+  --red-light: rgba(122, 46, 46, 0.1);
+  --line: #D9D2C0;
+  --line-light: #ECE6D8;
+  --shadow: 0 4px 16px rgba(31, 42, 60, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] {
+  --paper: #181C24;
+  --paper-card: #212735;
+  --ink: #E2E8F0;
+  --navy: #64B5F6;
+  --navy-light: rgba(100, 181, 246, 0.12);
+  --maroon: #FF7043;
+  --gold: #FFB74D;
+  --green: #81C784;
+  --green-light: rgba(129, 199, 132, 0.12);
+  --red-light: rgba(255, 112, 67, 0.12);
+  --line: #333D52;
+  --line-light: #2A3344;
+  --shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    repeating-linear-gradient(var(--paper) 0px, var(--paper) 27px, var(--line) 28px),
+    var(--paper);
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  padding: 24px 16px 64px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.sheet {
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+/* Header & Meta */
+.top-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.mode-toggle-group {
+  display: flex;
+  gap: 6px;
+  background: var(--line-light);
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.mode-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: all 0.2s ease;
+}
+.mode-btn.active {
+  background: var(--paper-card);
+  color: var(--ink);
+  opacity: 1;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.utility-btns {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.icon-btn {
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+.icon-btn:hover {
+  border-color: var(--navy);
+  transform: translateY(-1px);
+}
+
+.stamp-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.title-block h1 {
+  font-family: 'Lora', serif;
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.title-block .sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-top: 4px;
+  opacity: 0.85;
+}
+
+.badge-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  border: 2px solid var(--maroon);
+  color: var(--maroon);
+  padding: 8px 14px;
+  border-radius: 4px;
+  transform: rotate(-2deg);
+  white-space: nowrap;
+  background: var(--red-light);
+  font-weight: 600;
+}
+.badge b { font-size: 16px; }
+
+.timer-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  padding: 8px 14px;
+  border-radius: 4px;
+  background: var(--navy-light);
+  font-weight: 700;
+  display: none;
+}
+.timer-badge.active {
+  display: block;
+}
+
+.meta-bar {
+  display: flex;
+  gap: 18px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ink);
+  opacity: 0.75;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Subject Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.tab {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--paper-card);
+  cursor: pointer;
+  color: var(--ink);
+  opacity: 0.7;
+  transition: all 0.15s ease;
+}
+.tab:hover { opacity: 1; border-color: var(--navy); }
+.tab.active { opacity: 1; color: #fff; border-color: transparent; }
+.tab[data-subj="All"].active { background: var(--ink); }
+.tab[data-subj="Accounts"].active { background: var(--navy); }
+.tab[data-subj="BST"].active { background: var(--gold); }
+.tab[data-subj="Economics"].active { background: var(--maroon); }
+.tab[data-subj="English"].active { background: var(--green); }
+.tab[data-subj="Flagged"].active { background: #D97706; }
+
+/* Progress */
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.progress-track {
+  flex: 1;
+  height: 8px;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--navy);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+.progress-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  opacity: 0.8;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* Card */
+.card {
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 28px 26px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.q-tag {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 4px;
+  color: #fff;
+}
+.q-tag.Accounts { background: var(--navy); }
+.q-tag.BST { background: var(--gold); }
+.q-tag.Economics { background: var(--maroon); }
+.q-tag.English { background: var(--green); }
+
+.flag-btn {
+  background: transparent;
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  opacity: 0.6;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+.flag-btn:hover, .flag-btn.flagged {
+  opacity: 1;
+  border-color: #D97706;
+  color: #D97706;
+  background: rgba(217, 119, 6, 0.08);
+}
+
+.q-text {
+  font-family: 'Lora', serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.55;
+  margin: 0 0 22px;
+}
+
+/* Options */
+.options { display: flex; flex-direction: column; gap: 12px; }
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 14px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper-card);
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  transition: all 0.15s ease;
+  width: 100%;
+}
+.opt:hover:not(.locked) {
+  border-color: var(--navy);
+  background: var(--navy-light);
+  transform: translateX(2px);
+}
+.opt .letter {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+.opt.selected-exam {
+  border-color: var(--navy);
+  background: var(--navy-light);
+  font-weight: 600;
+}
+.opt.selected-exam .letter {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.opt.correct {
+  background: var(--green-light);
+  border-color: var(--green);
+}
+.opt.correct .letter {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.opt.wrong {
+  background: var(--red-light);
+  border-color: var(--maroon);
+}
+.opt.wrong .letter {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: #fff;
+}
+.opt.locked { cursor: default; }
+
+/* Feedback */
+.feedback {
+  display: none;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+  font-size: 14px;
+  line-height: 1.6;
+  background: var(--paper);
+  padding: 14px 16px;
+  border-radius: 8px;
+}
+.feedback.show { display: flex; }
+.feedback svg { flex-shrink: 0; margin-top: 3px; }
+.feedback .exp-label { font-weight: 700; font-family: 'Inter', sans-serif; }
+
+/* Bottom Nav */
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-btn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+.nav-btn:disabled { opacity: 0.35; cursor: default; transform: none; }
+.nav-btn.ghost { background: transparent; color: var(--ink); }
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.restart-link {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-decoration: underline;
+  color: var(--ink);
+  opacity: 0.7;
+  background: none; border: none; cursor: pointer;
+}
+.restart-link:hover { opacity: 1; }
+
+.submit-exam-btn {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: #fff;
+  display: none;
+}
+.submit-exam-btn.active {
+  display: inline-flex;
+}
+
+/* Palette Drawer / Grid Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 16px;
+}
+.modal-overlay.active { display: flex; }
+
+.modal-card {
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  position: relative;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+.modal-header h2 {
+  font-family: 'Lora', serif;
+  font-size: 22px;
+  margin: 0;
+}
+.close-modal-btn {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--ink);
+  opacity: 0.6;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.grid-item {
+  width: 44px; height: 44px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s ease;
+  color: var(--ink);
+}
+.grid-item:hover {
+  border-color: var(--navy);
+  transform: scale(1.05);
+}
+.grid-item.current {
+  box-shadow: 0 0 0 2px var(--navy);
+}
+.grid-item.answered-correct {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+.grid-item.answered-wrong {
+  background: var(--maroon);
+  color: #fff;
+  border-color: var(--maroon);
+}
+.grid-item.answered-exam {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.grid-item.flagged-item::after {
+  content: '★';
+  position: absolute;
+  top: 1px; right: 3px;
+  font-size: 9px;
+  color: #D97706;
+}
+
+.palette-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  opacity: 0.8;
+  border-top: 1px dashed var(--line);
+  padding-top: 14px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend-box {
+  width: 14px; height: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+}
+
+/* Results View in Modal */
+.results-summary {
+  text-align: center;
+  padding: 10px 0;
+}
+.score-circle {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--navy);
+  margin: 16px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy-light);
+}
+.score-number {
+  font-family: 'Lora', serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+}
+.score-max {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.subject-breakdown {
+  margin: 20px 0;
+  text-align: left;
+}
+.sub-bar-item {
+  margin-bottom: 12px;
+}
+.sub-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.sub-track {
+  height: 8px;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.sub-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+/* Keyboard hint bar */
+.kbd-hint {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  opacity: 0.5;
+  text-align: center;
+  margin-top: 14px;
+}
+kbd {
+  background: var(--line-light);
+  border: 1px solid var(--line);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: inherit;
+}
+
+/* Animations */
+.checkmark-path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw 0.35s ease forwards; }
+.crossmark-path { stroke-dasharray: 16; stroke-dashoffset: 16; animation: draw 0.3s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+@media (max-width: 600px) {
+  body { padding: 16px 10px 40px; }
+  .card { padding: 20px 16px; }
+  .q-text { font-size: 17px; }
+  .title-block h1 { font-size: 24px; }
+  .top-nav-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .utility-btns { justify-content: space-between; }
+}
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <!-- Top bar with mode selector & utilities -->
+  <div class="top-nav-bar">
+    <div class="mode-toggle-group">
+      <button class="mode-btn active" id="modePracticeBtn" onclick="switchMode('practice')">PRACTICE MODE</button>
+      <button class="mode-btn" id="modeExamBtn" onclick="switchMode('exam')">TIMED EXAM (45m)</button>
+    </div>
+    <div class="utility-btns">
+      <button class="icon-btn" onclick="openGridModal()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        GRID (1-50)
+      </button>
+      <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()">
+        🌙 DARK
+      </button>
+    </div>
+  </div>
+
+  <!-- Main header title & score stamp -->
+  <div class="stamp-row">
+    <div class="title-block">
+      <h1>CUCET Commerce Practice</h1>
+      <div class="sub">Accounts &middot; BST &middot; Economics &middot; English</div>
+    </div>
+    <div class="badge-group">
+      <div class="timer-badge" id="timerBadge">⏱ 45:00</div>
+      <div class="badge" id="scoreBadge">SCORE&nbsp;<b id="scoreText">0/0</b></div>
+    </div>
+  </div>
+
+  <!-- Meta details -->
+  <div class="meta-bar">
+    <span>PATTERN: 30-30-30-10, 1 mark each</span>
+    <span>LEVEL: NCERT Class 12 Syllabus</span>
+    <span id="attemptedText">ATTEMPTED: 0/50</span>
+  </div>
+
+  <!-- Subject Filter Tabs -->
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-subj="All">All (50)</button>
+    <button class="tab" data-subj="Accounts">Accounts (15)</button>
+    <button class="tab" data-subj="BST">BST (15)</button>
+    <button class="tab" data-subj="Economics">Economics (15)</button>
+    <button class="tab" data-subj="English">English (5)</button>
+    <button class="tab" data-subj="Flagged" id="flaggedTab">Starred (0)</button>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="progress-row">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">1 / 50</div>
+  </div>
+
+  <!-- Question Card -->
+  <div class="card">
+    <div class="card-header">
+      <span class="q-tag" id="qTag">Accounts</span>
+      <button class="flag-btn" id="flagBtn" onclick="toggleFlagCurrentQuestion()">
+        <span id="flagIcon">☆</span> <span id="flagText">Bookmark</span>
+      </button>
+    </div>
+
+    <p class="q-text" id="qText"></p>
+    <div class="options" id="options"></div>
+
+    <div class="feedback" id="feedback">
+      <span id="feedbackIcon"></span>
+      <span><span class="exp-label" id="feedbackLabel"></span> <span id="feedbackExp"></span></span>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Buttons -->
+  <div class="nav-row">
+    <button class="nav-btn ghost" id="prevBtn">&larr; Prev</button>
+    
+    <div class="nav-actions">
+      <button class="restart-link" id="restartBtn">Reset Answers</button>
+      <button class="nav-btn submit-exam-btn" id="submitExamBtn" onclick="submitExam()">Submit Test</button>
+    </div>
+
+    <button class="nav-btn" id="nextBtn">Next &rarr;</button>
+  </div>
+
+  <div class="kbd-hint">
+    Tip: Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> arrow keys to navigate &bull; <kbd>1</kbd>-<kbd>4</kbd> to select options &bull; <kbd>F</kbd> to bookmark
+  </div>
+
+</div>
+
+<!-- Palette & Results Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="modalTitle">Question Navigator</h2>
+      <button class="close-modal-btn" onclick="closeModal()">&times;</button>
+    </div>
+
+    <div id="modalBody">
+      <!-- Injected via JavaScript (Grid or Exam Results) -->
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+// ACCOUNTS (15)
+{subject:'Accounts', q:"When a new partner is admitted, the ratio in which old partners sacrifice their share of profit in the new partner's favour is called:", options:["New profit-sharing ratio","Sacrificing ratio","Gaining ratio","Capital ratio"], correct:1, exp:"Sacrificing ratio = Old ratio − New ratio. It's used to distribute the premium for goodwill brought in by the new partner."},
+{subject:'Accounts', q:"On retirement of a partner, the ratio in which continuing partners acquire the outgoing partner's share is called:", options:["Sacrificing ratio","Gaining ratio","Old ratio","Liquidation ratio"], correct:1, exp:"Gaining ratio = New ratio − Old ratio for the continuing partners."},
+{subject:'Accounts', q:"Under the Capitalisation Method, goodwill is calculated as:", options:["Average Profit × Years' purchase","Super Profit × Years' purchase","Normal Capital Employed − Actual Capital Employed","Super Profit ÷ Normal Rate of Return"], correct:2, exp:"This method compares the capitalised value of profits with the actual capital employed."},
+{subject:'Accounts', q:"A Revaluation Account is prepared at reconstitution of a firm to record:", options:["Changes in value of assets and liabilities","Distribution of reserves only","Dissolution expenses","Issue of new shares"], correct:0, exp:"It captures gains/losses from revaluing assets and liabilities at admission, retirement, or death."},
+{subject:'Accounts', q:"In case of death of a partner, when their profit share till date of death is calculated using last year's sales, this basis is called:", options:["Time basis","Turnover/Sales basis","Fixed instalment basis","Capital basis"], correct:1, exp:"Turnover basis estimates the deceased partner's share proportionate to sales made until the date of death."},
+{subject:'Accounts', q:"On dissolution of a partnership firm, all assets (other than cash) and outside liabilities are transferred to:", options:["Revaluation Account","Realisation Account","Partners' Capital Account","Profit & Loss Appropriation Account"], correct:1, exp:"The Realisation Account records the sale of assets and settlement of liabilities on dissolution."},
+{subject:'Accounts', q:"As per the Companies Act, minimum application money payable, as a percentage of nominal share value, is:", options:["2%","5%","10%","25%"], correct:1, exp:"A minimum of 5% of the nominal value must be received on application."},
+{subject:'Accounts', q:"When a shareholder fails to pay a call and their shares are cancelled, this is called:", options:["Surrender of shares","Forfeiture of shares","Buy-back of shares","Reissue of shares"], correct:1, exp:"Forfeiture cancels the shareholder's membership and the amount already paid may be transferred to a Forfeited Shares Account."},
+{subject:'Accounts', q:"On reissue of forfeited shares at a discount, the maximum discount allowed cannot exceed:", options:["The paid-up value of the shares","The amount forfeited on those shares","The face value of the shares","10% of face value"], correct:1, exp:"The discount on reissue is capped at the amount originally forfeited on those shares."},
+{subject:'Accounts', q:"Debentures that carry a charge on the company's assets are called:", options:["Unsecured debentures","Secured/mortgage debentures","Convertible debentures","Bearer debentures"], correct:1, exp:"Secured debentures give the holder a charge over specific or general assets as security."},
+{subject:'Accounts', q:"Loss on issue of debentures is generally written off against:", options:["Securities Premium / Statement of P&L","Partners' Capital Account","Sundry Debtors","General Reserve only"], correct:0, exp:"It's treated as a capital loss, adjusted against Securities Premium Reserve or the Statement of P&L."},
+{subject:'Accounts', q:"Which ratio measures a firm's short-term ability to meet current obligations?", options:["Debt-Equity Ratio","Current Ratio","Return on Investment","Proprietary Ratio"], correct:1, exp:"Current Ratio = Current Assets ÷ Current Liabilities; the conventionally ideal ratio is 2:1."},
+{subject:'Accounts', q:"Cash flows from purchase and sale of fixed assets and investments are classified under:", options:["Operating Activities","Investing Activities","Financing Activities","Extraordinary Activities"], correct:1, exp:"As per AS-3, buying/selling long-term assets falls under investing activities."},
+{subject:'Accounts', q:"Payment of dividend and proceeds from issue of shares/debentures appear under which activity in a Cash Flow Statement?", options:["Operating","Investing","Financing","None of these"], correct:2, exp:"Transactions affecting the size/composition of owners' capital and borrowings are financing activities."},
+{subject:'Accounts', q:"Comparative and Common-Size statements are tools of:", options:["Ratio Analysis","Financial Statement Analysis","Budgetary Control","Cost Accounting"], correct:1, exp:"Both are techniques used to analyse and interpret financial statements over time or across firms."},
+
+// BST (15)
+{subject:'BST', q:"Management is best described as:", options:["Purely a science","Purely an art","Both an art and a science","Neither art nor science"], correct:2, exp:"Management has systematic principles (science) but also requires skilful application (art)."},
+{subject:'BST', q:'"Unity of Command" as a principle of management was given by:', options:["F.W. Taylor","Henri Fayol","Peter Drucker","Elton Mayo"], correct:1, exp:"It's one of Fayol's 14 principles — an employee should receive orders from only one superior."},
+{subject:'BST', q:"F.W. Taylor's approach to management is known as:", options:["Administrative Management","Scientific Management","Human Relations Approach","Systems Approach"], correct:1, exp:"Taylor focused on efficiency through scientific study of work methods."},
+{subject:'BST', q:"Which of the following is NOT a dimension of the business environment?", options:["Economic","Political","Personal","Technological"], correct:2, exp:"The recognised dimensions are economic, social, political, legal, and technological — not personal."},
+{subject:'BST', q:"Planning is called a primary function of management because:", options:["It requires no resources","It precedes all other management functions","It is done only by top management","It never changes"], correct:1, exp:"Planning lays the foundation on which organising, staffing, directing, and controlling are based."},
+{subject:'BST', q:"The process of identifying and grouping work, and assigning authority and responsibility, is called:", options:["Staffing","Organising","Directing","Controlling"], correct:1, exp:"Organising structures work, delegates authority, and establishes relationships."},
+{subject:'BST', q:"An organisation structure that arises spontaneously from social relationships among employees is called:", options:["Formal organisation","Informal organisation","Divisional organisation","Functional organisation"], correct:1, exp:"Informal organisation emerges naturally from personal interactions, not official design."},
+{subject:'BST', q:"Recruitment and selection are key steps in which function of management?", options:["Staffing","Directing","Planning","Controlling"], correct:0, exp:"Staffing covers manpower planning, recruitment, selection, training, and appraisal."},
+{subject:'BST', q:"Which element of directing focuses on inspiring employees to work with enthusiasm?", options:["Supervision","Motivation","Communication","Leadership"], correct:1, exp:"Motivation channels employee energy and willingness toward organisational goals."},
+{subject:'BST', q:"According to Maslow's need hierarchy, physiological needs are:", options:["At the top of the hierarchy","Ignored in motivation theory","The most basic, lowest-level needs","Same as self-actualisation needs"], correct:2, exp:"Physiological needs (food, water, shelter) form the base of Maslow's pyramid."},
+{subject:'BST', q:"Controlling and planning are related because:", options:["Controlling has no link with planning","Planning sets standards that controlling measures performance against","Controlling always precedes planning","They are entirely independent functions"], correct:1, exp:"Controlling checks actual performance against the standards set during planning — the two are described as 'twins'."},
+{subject:'BST', q:"Deciding the proportion of debt and equity in total capital is called:", options:["Working capital management","Capital structure decision","Dividend decision","Fixed capital decision"], correct:1, exp:"Capital structure decisions balance risk and cost between debt and equity financing."},
+{subject:'BST', q:"Which of these is generally NOT a factor affecting capital structure?", options:["Cost of capital","Risk","Employee's favourite colour","Control"], correct:2, exp:"Real factors include cost, risk, control, flexibility, and market conditions — not personal preferences."},
+{subject:'BST', q:"Product, Price, Place, and Promotion together form the:", options:["Marketing mix","Business environment","Management principles","Organisational structure"], correct:0, exp:"These 4 Ps are the core controllable variables a firm blends to reach its target market."},
+{subject:'BST', q:"The Consumer Protection Act primarily aims to protect consumers from:", options:["Low prices","Unfair trade practices and exploitation","Government regulation","Competition among sellers"], correct:1, exp:"It provides redressal mechanisms against defective goods, deficient services, and unfair practices."},
+
+// ECONOMICS (15)
+{subject:'Economics', q:"Gross Domestic Product (GDP) measures:", options:["Total value of goods & services produced within a country's domestic territory in a year","Only exports of a country","Income earned by citizens abroad","Total government expenditure"], correct:0, exp:"GDP is a measure of domestic economic output within a given time period, usually a year."},
+{subject:'Economics', q:"The circular flow of income shows the interdependence between:", options:["Only households","Households and firms through flows of income and expenditure","Only the government sector","Only foreign trade"], correct:1, exp:"It illustrates how income and spending flow continuously between households and producing firms."},
+{subject:'Economics', q:"National income can be measured by all of the following EXCEPT:", options:["Product/Value Added Method","Income Method","Expenditure Method","Population Method"], correct:3, exp:"The three standard methods are value added, income, and expenditure — population isn't one of them."},
+{subject:'Economics', q:"The sum of household consumption, investment, government spending, and net exports is called:", options:["Aggregate Supply","Aggregate Demand","National Debt","Fiscal Deficit"], correct:1, exp:"Aggregate Demand (C+I+G+NX) represents total planned expenditure in the economy."},
+{subject:'Economics', q:"Marginal Propensity to Consume (MPC) is defined as:", options:["Change in consumption ÷ Change in income","Total consumption ÷ Total income","Change in income ÷ Change in savings","Total savings ÷ Total income"], correct:0, exp:"MPC shows how much of every extra rupee of income gets spent on consumption."},
+{subject:'Economics', q:"The investment multiplier shows that a change in investment leads to:", options:["An equal change in national income","A magnified change in national income","No change in national income","A decrease in national income always"], correct:1, exp:"Multiplier = 1/(1−MPC); a small change in investment produces an amplified change in income."},
+{subject:'Economics', q:"Which of these is NOT considered a function of money?", options:["Medium of exchange","Measure of value","Store of value","Source of production"], correct:3, exp:"Money's core functions are as a medium of exchange, unit of value, and store of value — it isn't itself a factor of production."},
+{subject:'Economics', q:'The central bank acting as "lender of last resort" means it:', options:["Refuses loans to all banks","Lends to commercial banks when no other source is available","Only lends to the government","Prints unlimited currency"], correct:1, exp:"This role helps prevent bank failures by providing emergency liquidity to solvent banks."},
+{subject:'Economics', q:"Commercial banks create credit primarily by:", options:["Keeping 100% of deposits as reserves","Lending a portion of deposits while keeping a fraction as reserves","Refusing all loans","Only accepting deposits, never lending"], correct:1, exp:"Fractional reserve banking allows banks to lend most deposits, expanding the overall money supply."},
+{subject:'Economics', q:"A situation where government's total expenditure exceeds total revenue receipts plus non-debt capital receipts is called:", options:["Revenue Deficit","Fiscal Deficit","Primary Surplus","Trade Surplus"], correct:1, exp:"Fiscal deficit indicates the government's total borrowing requirement for the year."},
+{subject:'Economics', q:"An exchange rate determined by market forces of demand and supply is called:", options:["Fixed exchange rate","Flexible/floating exchange rate","Pegged exchange rate","Official exchange rate"], correct:1, exp:"Under a floating regime, currency values adjust freely with market demand and supply."},
+{subject:'Economics', q:"The Balance of Payments account that records trade in goods, services, and transfers is the:", options:["Capital Account","Current Account","Reserve Account","Fiscal Account"], correct:1, exp:"The current account tracks visible trade, invisibles (services), and unilateral transfers."},
+{subject:'Economics', q:'"Deficient demand" in an economy refers to a situation where aggregate demand is:', options:["Equal to aggregate supply at full employment","Less than aggregate supply at full employment","Greater than aggregate supply at full employment","Impossible to measure"], correct:1, exp:"Deficient demand causes deflationary gaps, unemployment, and falling prices."},
+{subject:'Economics', q:"Which of these is a quantitative tool of monetary policy?", options:["Moral suasion","Repo Rate","Margin requirement change","Direct action"], correct:1, exp:"Repo rate directly affects the overall volume of credit; moral suasion and margin requirements are qualitative tools."},
+{subject:'Economics', q:"A disequilibrium in Balance of Payments where a country's payments exceed its receipts is called:", options:["Favourable balance","Deficit in BOP","Balanced BOP","Trade surplus"], correct:1, exp:"A BOP deficit means outflows of foreign exchange exceed inflows."},
+
+// ENGLISH (5)
+{subject:'English', q:"Choose the grammatically correct sentence:", options:["Neither of the boys have finished their homework.","Neither of the boys has finished his homework.","Neither of the boy has finish his homework.","Neither of the boys finished they homework."], correct:1, exp:"'Neither' is singular, so it takes 'has' and the singular possessive 'his'."},
+{subject:'English', q:'Choose the passive voice of: "She is writing a letter."', options:["A letter was written by her.","A letter is being written by her.","A letter has been written by her.","A letter is written by her."], correct:1, exp:"Present continuous active ('is writing') becomes present continuous passive ('is being written')."},
+{subject:'English', q:'One-word substitution for "a person who can speak two languages":', options:["Linguist","Bilingual","Polyglot","Translator"], correct:1, exp:"'Bilingual' specifically means fluent in two languages; 'polyglot' means several/many languages."},
+{subject:'English', q:'Fill in the blank with the correct preposition: "She is good ___ mathematics."', options:["in","at","on","with"], correct:1, exp:"'Good at' is the standard collocation for skill in a subject."},
+{subject:'English', q:'Choose the correctly formed question tag: "You are coming to the party, ___?"', options:["do you","aren't you","isn't it","don't you"], correct:1, exp:"Positive statement with 'are' takes the negative tag 'aren't you'."}
+];
+
+// App State
+const state = {
+  answers: {},
+  flags: {},
+  filter: 'All',
+  index: 0,
+  mode: 'practice', // 'practice' or 'exam'
+  examSubmitted: false,
+  timerSeconds: 45 * 60,
+  timerInterval: null
+};
+
+// Load saved state from LocalStorage
+function loadLocalStorage() {
+  try {
+    const saved = localStorage.getItem('cucet_practice_state');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      state.answers = parsed.answers || {};
+      state.flags = parsed.flags || {};
+      state.mode = parsed.mode || 'practice';
+    }
+  } catch (e) {
+    console.error('Failed to load storage', e);
+  }
+}
+
+function saveLocalStorage() {
+  try {
+    localStorage.setItem('cucet_practice_state', JSON.stringify({
+      answers: state.answers,
+      flags: state.flags,
+      mode: state.mode
+    }));
+  } catch (e) {
+    console.error('Failed to save storage', e);
+  }
+}
+
+function filteredIndices() {
+  return QUESTIONS.map((q, i) => i).filter(i => {
+    if (state.filter === 'All') return true;
+    if (state.filter === 'Flagged') return !!state.flags[i];
+    return QUESTIONS[i].subject === state.filter;
+  });
+}
+
+function updateScoreBadge() {
+  const answeredKeys = Object.keys(state.answers);
+  const correctCount = answeredKeys.filter(k => state.answers[k].isCorrect).length;
+  
+  if (state.mode === 'practice' || state.examSubmitted) {
+    document.getElementById('scoreText').textContent = correctCount + '/' + answeredKeys.length;
+  } else {
+    document.getElementById('scoreText').textContent = 'HIDDEN';
+  }
+  
+  document.getElementById('attemptedText').textContent = 'ATTEMPTED: ' + answeredKeys.length + '/' + QUESTIONS.length;
+  
+  // Update Flagged count in tab
+  const flagCount = Object.keys(state.flags).filter(k => state.flags[k]).length;
+  document.getElementById('flaggedTab').textContent = `Starred (${flagCount})`;
+}
+
+function switchMode(newMode) {
+  state.mode = newMode;
+  document.getElementById('modePracticeBtn').classList.toggle('active', newMode === 'practice');
+  document.getElementById('modeExamBtn').classList.toggle('active', newMode === 'exam');
+  
+  const submitBtn = document.getElementById('submitExamBtn');
+  const timerBadge = document.getElementById('timerBadge');
+  
+  if (newMode === 'exam') {
+    submitBtn.classList.add('active');
+    timerBadge.classList.add('active');
+    startTimer();
+  } else {
+    submitBtn.classList.remove('active');
+    timerBadge.classList.remove('active');
+    clearInterval(state.timerInterval);
+  }
+  
+  saveLocalStorage();
+  updateScoreBadge();
+  render();
+}
+
+function startTimer() {
+  clearInterval(state.timerInterval);
+  state.timerInterval = setInterval(() => {
+    if (state.timerSeconds <= 0) {
+      clearInterval(state.timerInterval);
+      alert("Time is up! Submitting test.");
+      submitExam();
+      return;
+    }
+    state.timerSeconds--;
+    const mins = Math.floor(state.timerSeconds / 60);
+    const secs = state.timerSeconds % 60;
+    document.getElementById('timerBadge').textContent = `⏱ ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+  }, 1000);
+}
+
+function toggleFlagCurrentQuestion() {
+  const list = filteredIndices();
+  if (!list.length) return;
+  const qi = list[state.index];
+  state.flags[qi] = !state.flags[qi];
+  saveLocalStorage();
+  updateScoreBadge();
+  render();
+}
+
+function render() {
+  const list = filteredIndices();
+  
+  if (list.length === 0) {
+    document.getElementById('qTag').textContent = state.filter;
+    document.getElementById('qTag').className = 'q-tag ' + (state.filter === 'Flagged' ? 'BST' : state.filter);
+    document.getElementById('qText').textContent = state.filter === 'Flagged' ? "No starred questions yet. Click 'Bookmark' on any question to add it here!" : "No questions found for this filter.";
+    document.getElementById('options').innerHTML = '';
+    document.getElementById('feedback').classList.remove('show');
+    document.getElementById('progressLabel').textContent = '0 / 0';
+    document.getElementById('progressFill').style.width = '0%';
+    document.getElementById('prevBtn').disabled = true;
+    document.getElementById('nextBtn').disabled = true;
+    document.getElementById('flagBtn').style.display = 'none';
+    return;
+  }
+
+  document.getElementById('flagBtn').style.display = 'flex';
+  
+  if (state.index >= list.length) state.index = list.length - 1;
+  if (state.index < 0) state.index = 0;
+  
+  const qi = list[state.index];
+  const q = QUESTIONS[qi];
+
+  document.getElementById('qTag').textContent = q.subject;
+  document.getElementById('qTag').className = 'q-tag ' + q.subject;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('progressLabel').textContent = (state.index + 1) + ' / ' + list.length;
+  document.getElementById('progressFill').style.width = ((state.index + 1) / list.length * 100) + '%';
+
+  // Flag button state
+  const isFlagged = !!state.flags[qi];
+  const flagBtn = document.getElementById('flagBtn');
+  flagBtn.classList.toggle('flagged', isFlagged);
+  document.getElementById('flagIcon').textContent = isFlagged ? '★' : '☆';
+  document.getElementById('flagText').textContent = isFlagged ? 'Starred' : 'Bookmark';
+
+  const optsWrap = document.getElementById('options');
+  optsWrap.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  const existing = state.answers[qi];
+
+  q.options.forEach((opt, oi) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.innerHTML = `<span class="letter">${letters[oi]}</span><span>${opt}</span>`;
+    
+    if (existing) {
+      if (state.mode === 'practice' || state.examSubmitted) {
+        btn.classList.add('locked');
+        if (oi === q.correct) btn.classList.add('correct');
+        if (oi === existing.selected && oi !== q.correct) btn.classList.add('wrong');
+      } else {
+        // Exam mode before submit
+        if (oi === existing.selected) btn.classList.add('selected-exam');
+      }
+    }
+
+    btn.onclick = () => {
+      if (state.mode === 'practice' && state.answers[qi]) return; // lock in practice mode
+      
+      const isCorrect = oi === q.correct;
+      state.answers[qi] = { selected: oi, isCorrect };
+      saveLocalStorage();
+      updateScoreBadge();
+      render();
+    };
+    optsWrap.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedback');
+  if (existing && (state.mode === 'practice' || state.examSubmitted)) {
+    fb.classList.add('show');
+    const iconWrap = document.getElementById('feedbackIcon');
+    if (existing.isCorrect) {
+      iconWrap.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="var(--green)" stroke-width="1.5"/><path class="checkmark-path" d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      document.getElementById('feedbackLabel').textContent = 'Correct.';
+    } else {
+      iconWrap.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="var(--maroon)" stroke-width="1.5"/><path class="crossmark-path" d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="var(--maroon)" stroke-width="2" stroke-linecap="round"/></svg>';
+      document.getElementById('feedbackLabel').textContent = 'Not quite —';
+    }
+    document.getElementById('feedbackExp').textContent = q.exp;
+  } else {
+    fb.classList.remove('show');
+  }
+
+  document.getElementById('prevBtn').disabled = state.index === 0;
+  document.getElementById('nextBtn').disabled = state.index === list.length - 1;
+}
+
+// Grid Modal Logic
+function openGridModal() {
+  document.getElementById('modalTitle').textContent = 'Question Navigator (1-50)';
+  const body = document.getElementById('modalBody');
+  
+  let gridHTML = '<div class="palette-grid">';
+  QUESTIONS.forEach((q, i) => {
+    const ans = state.answers[i];
+    const isFlagged = !!state.flags[i];
+    const isCurrent = filteredIndices()[state.index] === i;
+    
+    let statusClass = '';
+    if (ans) {
+      if (state.mode === 'practice' || state.examSubmitted) {
+        statusClass = ans.isCorrect ? 'answered-correct' : 'answered-wrong';
+      } else {
+        statusClass = 'answered-exam';
+      }
+    }
+    
+    gridHTML += `
+      <div class="grid-item ${statusClass} ${isCurrent ? 'current' : ''} ${isFlagged ? 'flagged-item' : ''}" 
+           onclick="jumpToQuestion(${i})">
+        ${i + 1}
+      </div>
+    `;
+  });
+  gridHTML += '</div>';
+
+  gridHTML += `
+    <div class="palette-legend">
+      <div class="legend-item"><div class="legend-box" style="background:var(--green)"></div> Correct</div>
+      <div class="legend-item"><div class="legend-box" style="background:var(--maroon)"></div> Wrong</div>
+      <div class="legend-item"><div class="legend-box" style="background:var(--navy)"></div> Answered (Exam)</div>
+      <div class="legend-item"><div class="legend-box" style="background:var(--paper)"></div> Unanswered</div>
+      <div class="legend-item">★ Starred</div>
+    </div>
+  `;
+
+  body.innerHTML = gridHTML;
+  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function jumpToQuestion(questionIndex) {
+  // If subject filter is active, switch to All if question isn't in filter
+  if (state.filter !== 'All') {
+    const matchSubject = QUESTIONS[questionIndex].subject === state.filter;
+    const matchFlag = state.filter === 'Flagged' && state.flags[questionIndex];
+    if (!matchSubject && !matchFlag) {
+      state.filter = 'All';
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.subj === 'All'));
+    }
+  }
+  
+  const list = filteredIndices();
+  state.index = list.indexOf(questionIndex);
+  if (state.index === -1) state.index = 0;
+  
+  closeModal();
+  render();
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+}
+
+function submitExam() {
+  state.examSubmitted = true;
+  clearInterval(state.timerInterval);
+  
+  const total = QUESTIONS.length;
+  const answered = Object.keys(state.answers).length;
+  const correct = Object.keys(state.answers).filter(k => state.answers[k].isCorrect).length;
+  const percentage = Math.round((correct / total) * 100);
+
+  // Subject wise breakdown
+  const subjects = ['Accounts', 'BST', 'Economics', 'English'];
+  let subBreakdownHTML = '';
+  
+  subjects.forEach(sub => {
+    const subQs = QUESTIONS.filter(q => q.subject === sub);
+    const subIndices = QUESTIONS.map((q, i) => i).filter(i => QUESTIONS[i].subject === sub);
+    const subCorrect = subIndices.filter(i => state.answers[i] && state.answers[i].isCorrect).length;
+    const subPct = Math.round((subCorrect / subQs.length) * 100);
+    
+    let barColor = 'var(--navy)';
+    if (sub === 'BST') barColor = 'var(--gold)';
+    if (sub === 'Economics') barColor = 'var(--maroon)';
+    if (sub === 'English') barColor = 'var(--green)';
+
+    subBreakdownHTML += `
+      <div class="sub-bar-item">
+        <div class="sub-bar-head">
+          <span>${sub}</span>
+          <span>${subCorrect}/${subQs.length} (${subPct}%)</span>
+        </div>
+        <div class="sub-track">
+          <div class="sub-fill" style="width:${subPct}%; background:${barColor}"></div>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById('modalTitle').textContent = 'Exam Score Report';
+  const body = document.getElementById('modalBody');
+  body.innerHTML = `
+    <div class="results-summary">
+      <div class="score-circle">
+        <div class="score-number">${correct}</div>
+        <div class="score-max">out of ${total}</div>
+      </div>
+      <h3 style="font-family:'Lora',serif; margin:10px 0 4px; font-size:20px;">
+        ${percentage >= 80 ? 'Outstanding Performance!' : percentage >= 60 ? 'Good Effort!' : 'Keep Practicing!'}
+      </h3>
+      <p style="font-size:13px; opacity:0.8; margin-top:0;">You completed ${answered} of ${total} questions with ${percentage}% accuracy.</p>
+      
+      <div class="subject-breakdown">
+        <h4 style="font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; border-bottom:1px dashed var(--line); padding-bottom:6px;">Subject Analysis</h4>
+        ${subBreakdownHTML}
+      </div>
+
+      <button class="nav-btn" style="width:100%; justify-center;" onclick="closeModal(); updateScoreBadge(); render();">
+        Review Full Detailed Explanations &rarr;
+      </button>
+    </div>
+  `;
+
+  document.getElementById('modalOverlay').classList.add('active');
+  updateScoreBadge();
+  render();
+}
+
+// Dark Mode Toggle
+function toggleTheme() {
+  const current = document.body.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.body.setAttribute('data-theme', next);
+  document.getElementById('themeToggleBtn').textContent = next === 'dark' ? '☀️ LIGHT' : '🌙 DARK';
+}
+
+// Event Listeners
+document.getElementById('tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  state.filter = btn.dataset.subj;
+  state.index = 0;
+  render();
+});
+
+document.getElementById('prevBtn').onclick = () => { state.index--; render(); };
+document.getElementById('nextBtn').onclick = () => { state.index++; render(); };
+
+document.getElementById('restartBtn').onclick = () => {
+  if (confirm("Are you sure you want to reset all your answers and progress?")) {
+    state.answers = {};
+    state.flags = {};
+    state.index = 0;
+    state.examSubmitted = false;
+    state.timerSeconds = 45 * 60;
+    saveLocalStorage();
+    updateScoreBadge();
+    render();
+  }
+};
+
+// Keyboard Navigation
+document.addEventListener('keydown', e => {
+  if (document.getElementById('modalOverlay').classList.contains('active')) {
+    if (e.key === 'Escape') closeModal();
+    return;
+  }
+
+  const list = filteredIndices();
+  if (!list.length) return;
+
+  if (e.key === 'ArrowLeft' && state.index > 0) {
+    state.index--;
+    render();
+  } else if (e.key === 'ArrowRight' && state.index < list.length - 1) {
+    state.index++;
+    render();
+  } else if (['1','2','3','4'].includes(e.key)) {
+    const optIndex = parseInt(e.key) - 1;
+    const qi = list[state.index];
+    const q = QUESTIONS[qi];
+    if (optIndex < q.options.length) {
+      if (state.mode === 'practice' && state.answers[qi]) return;
+      const isCorrect = optIndex === q.correct;
+      state.answers[qi] = { selected: optIndex, isCorrect };
+      saveLocalStorage();
+      updateScoreBadge();
+      render();
+    }
+  } else if (e.key.toLowerCase() === 'f') {
+    toggleFlagCurrentQuestion();
+  }
+});
+
+// Initialization
+loadLocalStorage();
+updateScoreBadge();
+render();
+</script>
+</body>
+</html>
